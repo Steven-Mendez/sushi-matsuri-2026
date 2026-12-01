@@ -76,8 +76,9 @@ const localeUrls = Object.fromEntries(locales.map((l) => [l, getRelativeLocaleUr
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locale} />
 
-    <Font cssVariable="--font-harucraft" />
-    <Font cssVariable="--font-folk" />
+    {/* Preloaded: the two fonts of the hero (title and button) */}
+    <Font cssVariable="--font-harucraft" preload />
+    <Font cssVariable="--font-folk" preload />
     <Font cssVariable="--font-seurat" />
   </head>
   <body>

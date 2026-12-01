@@ -27,6 +27,8 @@ export default defineConfig({
     },
   },
 
+  // Estos archivos son recortes con solo los caracteres que usa el sitio; los completos están
+  // en src/assets/fonts/source/ y se recortan con `pnpm fonts:subset` (corre en cada build).
   fonts: [
     {
       provider: fontProviders.local(),
