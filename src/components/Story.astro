@@ -49,6 +49,7 @@ const isJapanese = locale === 'ja';
       quality={78}
       sizes="(min-width: 48rem) 57vw, 67vw"
       data-reveal
+      data-plate
       style="--reveal-i: 2"
       class="relative mx-auto mt-56 w-260 plate-spin md:absolute md:top-10 md:left-855 md:z-20 md:mt-0 md:w-707 md:max-w-none"
     />
@@ -67,9 +68,26 @@ const isJapanese = locale === 'ja';
     }
   }
 
+  /* Fuera de pantalla no gira (lo marca el script de abajo) */
+  .plate-spin[data-offscreen] {
+    animation-play-state: paused;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .plate-spin {
       animation: none;
     }
   }
 </style>
+
+<script>
+  // El plato solo gira mientras se ve
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-offscreen', !entry.isIntersecting);
+      }
+    });
+    document.querySelectorAll('[data-plate]').forEach((plate) => observer.observe(plate));
+  }
+</script>
