@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import { defaultLocale, locales } from '../i18n/ui';
 import { getLocale, useTranslations } from '../i18n/utils';
+import heroPhoto from '../assets/images/hero/sushi-rolls.jpg';
 
 interface Props {
   title?: string;
@@ -25,6 +26,16 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const localeUrls = Object.fromEntries(locales.map((l) => [l, getRelativeLocaleUrl(l)]));
+
+// Imagen al compartir el enlace: la foto del hero en 1200×630 (JPEG, el formato que todas las redes leen)
+const shareImage = await getImage({
+  src: heroPhoto,
+  width: 1200,
+  height: 630,
+  format: 'jpg',
+  quality: 80,
+});
+const shareImageUrl = new URL(shareImage.src, Astro.site);
 ---
 
 <!doctype html>
@@ -32,6 +43,7 @@ const localeUrls = Object.fromEntries(locales.map((l) => [l, getRelativeLocaleUr
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffeecb" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -75,6 +87,10 @@ const localeUrls = Object.fromEntries(locales.map((l) => [l, getRelativeLocaleUr
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locale} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     {/* Preloaded: the two fonts of the hero (title and button) */}
     <Font cssVariable="--font-harucraft" preload />
