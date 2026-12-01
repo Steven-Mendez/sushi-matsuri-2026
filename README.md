@@ -1,43 +1,45 @@
-# Astro Starter Kit: Minimal
+# Sushi Matsuri 2026
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+Landing del evento (ficticio) Sushi Matsuri 2026. Hecha con [Astro](https://astro.build) y Tailwind CSS, desplegada en Vercel: <https://sushi-matsuri-2026.vercel.app>
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Requisitos
 
-## 🚀 Project Structure
+- Node 26.x
+- pnpm
 
-Inside of your Astro project, you'll see the following folders and files:
+## Comandos
+
+| Comando             | Acción                                     |
+| :------------------ | :----------------------------------------- |
+| `pnpm install`      | Instala dependencias y los hooks de git    |
+| `pnpm dev`          | Servidor de desarrollo en `localhost:4321` |
+| `pnpm build`        | Genera el sitio en `./dist/`               |
+| `pnpm preview`      | Sirve el build localmente                  |
+| `pnpm check`        | Chequeo de tipos (`astro check`)           |
+| `pnpm format`       | Formatea el código con Prettier            |
+| `pnpm format:check` | Verifica el formato sin modificar archivos |
+
+## Estructura
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── assets/            Imágenes optimizadas con astro:assets
+├── components/        Componentes de las secciones
+├── content/           Datos de las colecciones de contenido
+├── content.config.ts  Definición de las colecciones
+├── i18n/              Idiomas y textos de la interfaz
+├── layouts/           BaseLayout (head, SEO, hreflang)
+├── pages/             Rutas: / (japonés), /es/ (español), 404, robots.txt
+└── styles/            global.css (Tailwind)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Idiomas
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Japonés es el idioma principal (`/`) y español el secundario (`/es/`). Para sumar otro: agregarlo en `astro.config.mjs` (en `i18n` y en el sitemap) y en `src/i18n/ui.ts`, y crear `src/pages/<idioma>/index.astro`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Flujo de trabajo
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Git flow**: el trabajo va en ramas `feature/*` desde `develop`, que se fusionan con `--no-ff` y sin pull requests.
+- **Deploy**: cada push a `main` despliega en Vercel. Para desplegar, fusionar `develop` en `main`.
+- **Conventional Commits**: obligatorio; un hook (`commit-msg`) rechaza los mensajes que no cumplen.
+- **Pre-commit**: corre `pnpm format:check` y `pnpm check`.
