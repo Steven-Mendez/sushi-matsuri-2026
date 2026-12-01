@@ -1,1 +1,140 @@
 @import 'tailwindcss';
+
+/*
+ * Unidad de diseño: 1u = 1px de la maqueta.
+ * - Móvil: la maqueta se piensa a 390px de ancho.
+ * - Desde 768px: se usa la maqueta del diseñador (1240px) y escala con el ancho de la ventana.
+ * Todas las utilidades numéricas de Tailwind (w-10, mt-24, etc.) se miden en esta unidad.
+ */
+:root {
+  --u: calc(100vw / 390);
+}
+
+@media (width >= 48rem) {
+  :root {
+    --u: calc(100vw / 1240);
+  }
+}
+
+@theme {
+  --spacing: var(--u);
+
+  --color-cream: #ffeecb;
+  --color-rice: #fff3e5;
+  --color-matcha: #043821;
+  --color-salmon: #e56014;
+  --color-yolk: #f59f21;
+  --color-tuna: #e20d13;
+  --color-ink: #0b0a08;
+}
+
+@theme inline {
+  --font-display: var(--font-harucraft);
+  --font-heading: var(--font-folk);
+  --font-sans: var(--font-seurat);
+}
+
+/* Tamaño de fuente y radio en unidades de diseño: fs-36, r-24 */
+@utility fs-* {
+  font-size: calc(var(--u) * --value(integer));
+}
+
+@utility r-* {
+  border-radius: calc(var(--u) * --value(integer));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    /* Puntuación japonesa a medio ancho, como en la maqueta */
+    font-feature-settings: 'halt';
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: calc(var(--u) * 3) solid var(--color-matcha);
+    outline-offset: calc(var(--u) * 3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Reveal on scroll: elements marked with `data-reveal` fade and rise into place the first
+ * time they enter the viewport (see the script in BaseLayout). `--reveal-i` staggers siblings.
+ * Only applies with JS running (`html.js`) and when motion is allowed; otherwise they stay visible.
+ * Unlayered on purpose, so it wins over utilities. Do not combine with `translate-*` or
+ * `transition-*` utilities on the same element.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    translate: 0 calc(var(--u) * 28);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--reveal-i, 0) * 70ms);
+  }
+
+  .js [data-reveal][data-revealed] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * Secciones a pantalla completa (escritorio).
+ * Cada una ocupa todo el alto de la ventana y su contenido se centra debajo de la barra
+ * superior. `--fit-h` es el alto del contenido en unidades de la maqueta: si a ancho
+ * completo no cabe, el contenido se achica hasta caber.
+ */
+@media (width >= 48rem) {
+  :root {
+    /* Alto de la barra superior cuando ya se hizo scroll (60u de la página) */
+    --nav-height: calc(100vw * 60 / 1240);
+  }
+
+  .fit {
+    --u: min(calc(100vw / 1240), calc((100svh - var(--nav-height)) / var(--fit-h)));
+    --spacing: var(--u);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 100svh;
+    padding-top: var(--nav-height);
+  }
+
+  .fit-inner {
+    position: relative;
+    width: calc(var(--u) * 1240);
+    height: calc(var(--u) * var(--fit-h));
+    margin-inline: auto;
+  }
+}
