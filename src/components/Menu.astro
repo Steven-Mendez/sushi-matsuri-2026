@@ -1,0 +1,295 @@
+---
+import { Image } from 'astro:assets';
+import { menu } from '../data/menu';
+import { getLocale, useTranslations } from '../i18n/utils';
+import { responsiveWidths } from '../utils/images';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const isJapanese = locale === 'ja';
+const separator = isJapanese ? '、' : ',';
+const end = isJapanese ? '。' : '.';
+/** Caracteres japoneses que caben en una línea del título a tamaño completo. */
+const MAX_TITLE_CHARS = 7;
+---
+
+<section
+  id="menu"
+  class="fit relative overflow-hidden bg-white pt-48 pb-40 md:pb-0"
+  style="--fit-h: 960"
+  aria-labelledby="menu-title"
+>
+  <h2
+    id="menu-title"
+    data-reveal
+    class="font-display text-ink fs-44 relative z-10 text-center leading-none md:fs-92"
+  >
+    {t('menu.title')}
+  </h2>
+
+  {/* Tren de sushi: las tarjetas pasan solas, en bucle. Se pausa al pasar el cursor y se puede arrastrar. */}
+  <div
+    data-reveal
+    style="--reveal-i: 1"
+    class="sushi-train relative overflow-x-clip pt-110 pb-50 md:mt-111 md:pt-160 md:pb-70"
+  >
+    <ul
+      class="sushi-train-track flex w-max"
+      style={`--count: ${menu.length}`}
+      aria-labelledby="menu-title"
+    >
+      {[0, 1].map((copy) =>
+        menu.map((item) => (
+          <li
+            aria-hidden={copy === 1 ? 'true' : undefined}
+            class="bg-cream r-20 relative h-330 w-260 mr-20 shrink-0 px-20 pt-104 md:r-24 md:h-440 md:w-345 md:mr-38 md:px-33 md:pt-155"
+            style={`--image-width: ${item.imageWidth}`}
+          >
+            <Image
+              src={item.image}
+              alt=""
+              widths={responsiveWidths(item.image, [480, 800, 1200])}
+              quality={80}
+              sizes="(min-width: 48rem) 30vw, 60vw"
+              class="absolute bottom-240 left-1/2 h-auto w-[calc(var(--u)*var(--image-width)*0.72)] max-w-none -translate-x-1/2 drop-shadow-[0_calc(var(--u)*8)_calc(var(--u)*10)_rgb(0_0_0/0.18)] md:bottom-322 md:w-[calc(var(--u)*var(--image-width))]"
+            />
+            <h3
+              class:list={[
+                'text-matcha font-heading text-center leading-none md:whitespace-nowrap',
+                isJapanese ? 'fs-26 md:fs-38' : 'fs-23 md:fs-30 md:pt-6 md:pb-2',
+                isJapanese && item.name.ja.length > MAX_TITLE_CHARS && 'menu-name-fit',
+              ]}
+              style={`--fit: ${Math.min(1, MAX_TITLE_CHARS / item.name.ja.length)}`}
+            >
+              {item.name[locale]}
+            </h3>
+            <p
+              class:list={[
+                'r-16 fs-17 mt-14 h-130 bg-white py-12 pl-18 leading-24 font-normal md:r-22 md:mt-23 md:h-170 md:py-14 md:pl-36',
+                isJapanese ? 'pr-70 md:fs-24 md:pr-60' : 'pr-14 md:fs-21 md:pr-20 md:leading-30',
+                isJapanese && (item.ingredients.ja.length > 4 ? 'md:leading-29' : 'md:leading-34'),
+              ]}
+            >
+              {item.ingredients[locale].map((ingredient, index, all) => (
+                <span class:list={['inline-block', !isJapanese && 'mr-[0.3em]']}>
+                  {ingredient}
+                  {index < all.length - 1 ? separator : end}
+                </span>
+              ))}
+            </p>
+            <p class="bg-tuna r-16 font-heading absolute -bottom-36 left-1/2 flex h-60 w-220 -translate-x-1/2 items-center justify-center gap-14 text-white md:r-20 md:-bottom-63 md:h-75 md:w-288 md:gap-24">
+              <span class="fs-34 md:fs-44">
+                {item.price}
+                {t('menu.currency')}
+              </span>
+              <span class="fs-18 font-sans md:fs-24">
+                {item.pieces}
+                {t('menu.pieces')}
+              </span>
+            </p>
+          </li>
+        )),
+      )}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Ancho de una tarjeta + su separación, en unidades de diseño */
+  .sushi-train-track {
+    --step: 280;
+    --start: 20;
+    --loop: calc(var(--u) * var(--step) * var(--count));
+    transform: translateX(calc(var(--u) * var(--start)));
+    animation: sushi-train calc(var(--count) * 7s) linear infinite;
+  }
+
+  /* Títulos largos: se encogen para caber en una línea sin mover el resto de la tarjeta */
+  .menu-name-fit {
+    --fs: 26;
+    font-size: calc(var(--u) * var(--fs) * var(--fit));
+    line-height: calc(var(--u) * var(--fs));
+    white-space: nowrap;
+  }
+
+  @media (width >= 48rem) {
+    .sushi-train-track {
+      --step: 383;
+      --start: 41;
+    }
+
+    .menu-name-fit {
+      --fs: 38;
+    }
+  }
+
+  /* Sin JS: el tren avanza con CSS y se pausa al pasar el cursor o al enfocar */
+  .sushi-train:hover .sushi-train-track,
+  .sushi-train:focus-within .sushi-train-track {
+    animation-play-state: paused;
+  }
+
+  /* Con JS: el script mueve el tren (avance, pausa y arrastre) */
+  .sushi-train[data-js] {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .sushi-train[data-js][data-dragging] {
+    cursor: grabbing;
+  }
+
+  .sushi-train[data-js] .sushi-train-track {
+    margin-left: calc(var(--u) * var(--start));
+    animation: none;
+    will-change: transform;
+  }
+
+  .sushi-train[data-js] img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  @keyframes sushi-train {
+    from {
+      transform: translateX(calc(var(--u) * var(--start)));
+    }
+    to {
+      transform: translateX(calc(var(--u) * var(--start) - var(--loop)));
+    }
+  }
+
+  /* Sin animación: las tarjetas quedan quietas y se recorren deslizando */
+  @media (prefers-reduced-motion: reduce) {
+    .sushi-train {
+      overflow-x: auto;
+    }
+
+    .sushi-train-track {
+      animation: none;
+    }
+
+    .sushi-train-track > [aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Tren de sushi: avanza solo, frena al pasar el cursor y se puede arrastrar con inercia.
+  const SECONDS_PER_CARD = 7;
+  const EASE = 5; // qué tan rápido frena / arranca (1/s)
+
+  function initTrain(train: HTMLElement) {
+    const track = train.querySelector<HTMLElement>('.sushi-train-track');
+    if (!track) return;
+
+    const count = track.children.length / 2;
+    train.dataset.js = '';
+
+    let loop = track.scrollWidth / 2;
+    let x = 0; // desplazamiento actual, en (-loop, 0]
+    let velocity = 0; // px/s
+    let hovering = false;
+    let focused = false;
+    let dragging = false;
+    let visible = true;
+    let frame = 0;
+    let last = 0;
+    let lastPointerX = 0;
+    let lastPointerTime = 0;
+
+    const cruise = () => -loop / (count * SECONDS_PER_CARD);
+
+    const render = () => {
+      x = ((x % loop) - loop) % loop || 0;
+      track.style.transform = `translate3d(${x}px, 0, 0)`;
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!dragging) {
+        const target = hovering || focused ? 0 : cruise();
+        velocity += (target - velocity) * (1 - Math.exp(-dt * EASE));
+        x += velocity * dt;
+        render();
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (frame || !visible) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    train.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') hovering = true;
+    });
+    train.addEventListener('pointerleave', () => (hovering = false));
+    train.addEventListener('focusin', () => (focused = true));
+    train.addEventListener('focusout', () => (focused = false));
+
+    train.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      velocity = 0;
+      lastPointerX = e.clientX;
+      lastPointerTime = e.timeStamp;
+      train.dataset.dragging = '';
+      train.setPointerCapture(e.pointerId);
+    });
+
+    train.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastPointerX;
+      const dt = (e.timeStamp - lastPointerTime) / 1000;
+      if (dt > 0) velocity = velocity * 0.6 + (dx / dt) * 0.4;
+      lastPointerX = e.clientX;
+      lastPointerTime = e.timeStamp;
+      x += dx;
+      render();
+    });
+
+    const release = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      delete train.dataset.dragging;
+      // Si el puntero se quedó quieto antes de soltar, no hay impulso
+      if (e.timeStamp - lastPointerTime > 80) velocity = 0;
+    };
+    train.addEventListener('pointerup', release);
+    train.addEventListener('pointercancel', release);
+    train.addEventListener('dragstart', (e) => e.preventDefault());
+
+    new ResizeObserver(() => {
+      const next = track.scrollWidth / 2;
+      if (!next || next === loop) return;
+      x *= next / loop;
+      loop = next;
+      render();
+    }).observe(track);
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    }).observe(train);
+
+    render();
+    start();
+  }
+
+  // Con movimiento reducido se queda el deslizamiento nativo del CSS
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.sushi-train').forEach(initTrain);
+  }
+</script>

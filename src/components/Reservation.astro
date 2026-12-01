@@ -1,0 +1,184 @@
+---
+import PosterCarousel from './PosterCarousel.astro';
+import { getLocale, useTranslations } from '../i18n/utils';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const isJapanese = locale === 'ja';
+
+const fields = [
+  {
+    name: 'name',
+    label: t('reservation.name'),
+    type: 'text',
+    autocomplete: 'name',
+    inputmode: 'text',
+  },
+  {
+    name: 'phone',
+    label: t('reservation.phone'),
+    type: 'tel',
+    autocomplete: 'tel',
+    inputmode: 'tel',
+  },
+  {
+    name: 'email',
+    label: t('reservation.email'),
+    type: 'email',
+    autocomplete: 'email',
+    inputmode: 'email',
+  },
+] as const;
+---
+
+<section
+  id="reservation"
+  class="fit bg-cream px-16 pt-48 pb-56 md:p-0"
+  style="--fit-h: 810"
+  aria-labelledby="reservation-title"
+>
+  <div class="fit-inner flex flex-col items-center gap-40 md:flex-row md:items-start md:gap-0">
+    <div data-reveal class="w-300 md:mt-6 md:ml-100 md:w-540">
+      <PosterCarousel />
+    </div>
+
+    <div
+      class="w-full bg-white px-28 pt-36 pb-32 md:mt-60 md:ml-56 md:h-658 md:w-390 md:px-0 md:pt-50 md:pb-0"
+      data-reservation
+      data-reveal
+      style="--reveal-i: 2"
+    >
+      <form class="md:px-50" data-reservation-form data-sending={t('reservation.sending')}>
+        <h2
+          id="reservation-title"
+          class:list={[
+            'font-display text-ink leading-none md:whitespace-nowrap',
+            isJapanese ? 'fs-32 md:fs-40' : 'fs-30 md:fs-31',
+          ]}
+        >
+          {t('reservation.title')}
+        </h2>
+        <p class="text-tuna fs-14 mt-10 md:fs-15 md:mt-14 md:ml-8">{t('reservation.subtitle')}</p>
+
+        {/* Palillos */}
+        <svg
+          class="text-ink mt-14 h-26 w-full md:mt-14 md:h-34"
+          viewBox="0 0 300 34"
+          preserveAspectRatio="none"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M0 15 300 0v9L0 22z"></path>
+          <path d="M0 25h300v8H0z"></path>
+        </svg>
+
+        {fields.map((field) => (
+          <label class="mt-18 block md:mt-22 md:px-14">
+            <span class="text-ink fs-15 font-normal md:fs-17">{field.label}</span>
+            <input
+              type={field.type}
+              name={field.name}
+              autocomplete={field.autocomplete}
+              inputmode={field.inputmode}
+              required
+              class="r-999 fs-16 mt-8 block h-44 w-full bg-[#020303] px-20 text-white md:fs-17 md:mt-10 md:h-42"
+            />
+          </label>
+        ))}
+
+        <button
+          type="submit"
+          class="bg-tuna r-999 fs-22 mx-auto mt-28 flex h-52 w-200 items-center justify-center text-white transition-transform hover:scale-[1.04] active:scale-[0.97] disabled:scale-100 disabled:opacity-70 font-heading md:fs-26 md:mt-34 md:h-56 md:w-225"
+        >
+          {t('reservation.submit')}
+        </button>
+        <p class="text-tuna font-heading fs-22 mt-24 text-center md:fs-26 md:mt-34">
+          {t('reservation.free')}
+        </p>
+      </form>
+
+      <div
+        class="hidden flex-col items-center px-10 py-40 text-center md:h-full md:justify-center md:px-40 md:py-0"
+        data-reservation-success
+        role="status"
+        tabindex="-1"
+      >
+        <p class="font-display text-matcha fs-30 leading-tight md:fs-36">
+          {t('reservation.success.title')}
+        </p>
+        <p class="text-ink fs-17 mt-18 leading-28 font-normal md:fs-18 md:mt-22 md:leading-30">
+          {t('reservation.success.body')}
+        </p>
+        <p class="text-tuna font-heading fs-22 mt-24 md:fs-26 md:mt-30">{t('reservation.free')}</p>
+        <button
+          type="button"
+          class="text-matcha fs-15 mt-28 underline md:fs-16 md:mt-34"
+          data-reservation-reset
+        >
+          {t('reservation.again')}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // El evento es ficticio: la reserva solo se simula, no se envía a ningún lado.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-reservation]')) {
+    const form = root.querySelector<HTMLFormElement>('[data-reservation-form]');
+    const success = root.querySelector<HTMLElement>('[data-reservation-success]');
+    const reset = root.querySelector<HTMLButtonElement>('[data-reservation-reset]');
+    const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!form || !success || !reset || !submit) continue;
+
+    const label = submit.textContent;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let swapping = false;
+
+    const setShown = (panel: HTMLElement, shown: boolean) => {
+      panel.classList.toggle('hidden', !shown);
+      if (panel === success) panel.classList.toggle('flex', shown);
+    };
+
+    // Crossfade between the form and the confirmation: one fades out, the other fades up into place
+    const swap = async (from: HTMLElement, to: HTMLElement) => {
+      if (swapping) return;
+      swapping = true;
+      const animate = !reducedMotion.matches && 'animate' in from;
+      try {
+        if (animate) {
+          await from.animate({ opacity: [1, 0] }, { duration: 200, easing: 'ease-in' }).finished;
+        }
+      } catch {
+        // Animation cancelled: swap right away.
+      }
+      setShown(from, false);
+      setShown(to, true);
+      if (animate) {
+        to.animate(
+          { opacity: [0, 1], translate: ['0 0.75rem', '0 0'] },
+          { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        );
+      }
+      swapping = false;
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      submit.textContent = form.dataset.sending ?? label;
+
+      window.setTimeout(async () => {
+        await swap(form, success);
+        success.focus();
+      }, 900);
+    });
+
+    reset.addEventListener('click', () => {
+      form.reset();
+      submit.disabled = false;
+      submit.textContent = label;
+      swap(success, form);
+    });
+  }
+</script>

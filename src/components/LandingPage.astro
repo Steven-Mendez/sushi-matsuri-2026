@@ -1,0 +1,24 @@
+---
+import Gallery from './Gallery.astro';
+import Hero from './Hero.astro';
+import Menu from './Menu.astro';
+import Reservation from './Reservation.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import Story from './Story.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout detectLocale>
+  <div class="overflow-x-clip">
+    <SiteHeader />
+    <main>
+      <Hero />
+      <Story />
+      <Menu />
+      <Gallery />
+      <Reservation />
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>
