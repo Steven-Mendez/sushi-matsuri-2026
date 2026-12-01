@@ -75,6 +75,8 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
           .map((language) => language.toLowerCase().split('-')[0])
           .find((language) => supported.includes(language));
         const target = supported.includes(chosen) ? chosen : fromBrowser || defaultLocale;
+        // Same answer in a cookie, so the server can redirect before sending the page (vercel.json)
+        document.cookie = 'locale=' + target + '; path=/; max-age=31536000; samesite=lax';
         if (target !== current) location.replace(localeUrls[target] + location.hash);
       })();
     </script>}

@@ -155,6 +155,8 @@ const sections: { href: string; label: UIKey }[] = [
   // Guarda el idioma elegido para que el del navegador no lo pise en la próxima visita
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-locale]')) {
     link.addEventListener('click', () => {
+      // The cookie lets the server send the right language straight away (vercel.json)
+      document.cookie = `locale=${link.dataset.locale ?? ''}; path=/; max-age=31536000; samesite=lax`;
       try {
         localStorage.setItem('locale', link.dataset.locale ?? '');
       } catch {
