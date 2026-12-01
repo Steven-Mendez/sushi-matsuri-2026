@@ -51,6 +51,9 @@ export const ui = {
     'reservation.again': 'もういちどよやくする',
     'footer.contact': 'お問い合わせ',
     'footer.copyright': '© 2026 Sushi Matsuri NIC',
+    'notFound.title': 'ページが見つかりません',
+    'notFound.body': 'おさがしのページはありません。',
+    'notFound.back': 'トップページへ',
   },
   es: {
     'site.title': 'Sushi Matsuri 2026',
@@ -92,6 +95,9 @@ export const ui = {
     'reservation.again': 'Reservar otro lugar',
     'footer.contact': 'Escríbenos',
     'footer.copyright': '© 2026 Sushi Matsuri NIC',
+    'notFound.title': 'No encontramos esta página',
+    'notFound.body': 'La página que buscas no existe o cambió de lugar.',
+    'notFound.back': 'Ir al inicio',
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 
