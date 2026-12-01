@@ -3,7 +3,7 @@ export const locales = ['ja', 'es'] as const;
 
 export type Locale = (typeof locales)[number];
 
-// Textos de la interfaz por idioma. `ja` define las claves disponibles.
+// UI strings per language. `ja` defines the available keys.
 export const ui = {
   ja: {
     'site.title': 'Sushi Matsuri 2026',
