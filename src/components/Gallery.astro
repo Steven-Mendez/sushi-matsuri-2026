@@ -7,14 +7,29 @@ import { responsiveWidths } from '../utils/images';
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
-const cells: { photo: GalleryPhoto; class: string }[] = [
-  { photo: gallery.friends, class: 'md:left-55 md:top-10 md:h-248 md:w-256' },
-  { photo: gallery.eyes, class: 'md:left-55 md:top-279 md:h-254 md:w-266' },
-  { photo: gallery.bite, class: 'col-span-2 row-span-2 md:left-350 md:top-0 md:h-533 md:w-449' },
-  { photo: gallery.couple, class: 'col-span-2 md:left-822 md:top-0 md:h-226 md:w-376' },
-  { photo: gallery.table, class: 'md:left-825 md:top-274 md:h-226 md:w-225' },
-  { photo: gallery.tray, class: 'md:left-1085 md:top-279 md:h-219 md:w-113' },
+/** `width` es el ancho de la celda en la maqueta de escritorio (el `md:w-*` de su clase). */
+const cells: { photo: GalleryPhoto; width: number; wide?: boolean; class: string }[] = [
+  { photo: gallery.friends, width: 256, class: 'md:left-55 md:top-10 md:h-248 md:w-256' },
+  { photo: gallery.eyes, width: 266, class: 'md:left-55 md:top-279 md:h-254 md:w-266' },
+  {
+    photo: gallery.bite,
+    width: 449,
+    wide: true,
+    class: 'col-span-2 row-span-2 md:left-350 md:top-0 md:h-533 md:w-449',
+  },
+  {
+    photo: gallery.couple,
+    width: 376,
+    wide: true,
+    class: 'col-span-2 md:left-822 md:top-0 md:h-226 md:w-376',
+  },
+  { photo: gallery.table, width: 225, class: 'md:left-825 md:top-274 md:h-226 md:w-225' },
+  { photo: gallery.tray, width: 113, class: 'md:left-1085 md:top-279 md:h-219 md:w-113' },
 ];
+
+/** Ancho real de cada celda: su parte de la maqueta en escritorio; una o dos columnas en móvil. */
+const sizes = (cell: (typeof cells)[number]) =>
+  `(min-width: 48rem) ${Math.ceil((cell.width / 1240) * 100)}vw, ${cell.wide ? 92 : 45}vw`;
 ---
 
 <section
@@ -49,9 +64,9 @@ const cells: { photo: GalleryPhoto; class: string }[] = [
           <Image
             src={cell.photo.image}
             alt={cell.photo.alt[locale]}
-            widths={responsiveWidths(cell.photo.image, [480, 800])}
-            quality={90}
-            sizes="(min-width: 48rem) 37vw, 100vw"
+            widths={responsiveWidths(cell.photo.image, [320, 480, 800])}
+            quality={75}
+            sizes={sizes(cell)}
             loading="lazy"
             class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           />
