@@ -8,9 +8,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://sushi-matsuri-2026.vercel.app',
 
-  // Japonés en la raíz (/), español en /es/.
-  // Para sumar un idioma: agregarlo aquí, en el sitemap y en src/i18n/ui.ts,
-  // y crear src/pages/<locale>/index.astro.
+  // Japanese at the root (/), Spanish at /es/.
+  // To add a language: add it here, in the sitemap and in src/i18n/ui.ts,
+  // and create src/pages/<locale>/index.astro.
   i18n: {
     defaultLocale: 'ja',
     locales: ['ja', 'es'],
