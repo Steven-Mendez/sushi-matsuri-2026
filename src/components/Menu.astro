@@ -15,14 +15,14 @@ const MAX_TITLE_CHARS = 7;
 
 <section
   id="menu"
-  class="fit relative overflow-hidden bg-white pt-48 pb-40 md:pb-0"
+  class="fit relative overflow-hidden bg-white pt-48 pb-40 lg:pb-0"
   style="--fit-h: 960"
   aria-labelledby="menu-title"
 >
   <h2
     id="menu-title"
     data-reveal
-    class="font-display text-ink fs-44 relative z-10 text-center leading-none md:fs-92"
+    class="font-display text-ink fs-44 relative z-10 text-center leading-none lg:fs-92"
   >
     {t('menu.title')}
   </h2>
@@ -31,7 +31,7 @@ const MAX_TITLE_CHARS = 7;
   <div
     data-reveal
     style="--reveal-i: 1"
-    class="sushi-train relative overflow-x-clip pt-110 pb-50 md:mt-111 md:pt-160 md:pb-70"
+    class="sushi-train relative overflow-x-clip pt-110 pb-50 lg:mt-111 lg:pt-160 lg:pb-70"
   >
     <ul
       class="sushi-train-track flex w-max"
@@ -42,7 +42,7 @@ const MAX_TITLE_CHARS = 7;
         menu.map((item) => (
           <li
             aria-hidden={copy === 1 ? 'true' : undefined}
-            class="bg-cream r-20 relative h-330 w-260 mr-20 shrink-0 px-20 pt-104 md:r-24 md:h-440 md:w-345 md:mr-38 md:px-33 md:pt-155"
+            class="bg-cream r-20 relative h-330 w-260 mr-20 shrink-0 px-20 pt-104 lg:r-24 lg:h-440 lg:w-345 lg:mr-38 lg:px-33 lg:pt-155"
             style={`--image-width: ${item.imageWidth}`}
           >
             <Image
@@ -50,13 +50,13 @@ const MAX_TITLE_CHARS = 7;
               alt=""
               widths={responsiveWidths(item.image, [480, 800, 1200])}
               quality={80}
-              sizes="(min-width: 48rem) 30vw, 60vw"
-              class="absolute bottom-240 left-1/2 h-auto w-[calc(var(--u)*var(--image-width)*0.72)] max-w-none -translate-x-1/2 drop-shadow-[0_calc(var(--u)*8)_calc(var(--u)*10)_rgb(0_0_0/0.18)] md:bottom-322 md:w-[calc(var(--u)*var(--image-width))]"
+              sizes="(min-width: 64rem) 30vw, 60vw"
+              class="absolute bottom-240 left-1/2 h-auto w-[calc(var(--u)*var(--image-width)*0.72)] max-w-none -translate-x-1/2 drop-shadow-[0_calc(var(--u)*8)_calc(var(--u)*10)_rgb(0_0_0/0.18)] lg:bottom-322 lg:w-[calc(var(--u)*var(--image-width))]"
             />
             <h3
               class:list={[
-                'text-matcha font-heading text-center leading-none md:whitespace-nowrap',
-                isJapanese ? 'fs-26 md:fs-38' : 'fs-23 md:fs-30 md:pt-6 md:pb-2',
+                'text-matcha font-heading text-center leading-none lg:whitespace-nowrap',
+                isJapanese ? 'fs-26 lg:fs-38' : 'fs-23 lg:fs-30 lg:pt-6 lg:pb-2',
                 isJapanese && item.name.ja.length > MAX_TITLE_CHARS && 'menu-name-fit',
               ]}
               style={`--fit: ${Math.min(1, MAX_TITLE_CHARS / item.name.ja.length)}`}
@@ -65,9 +65,9 @@ const MAX_TITLE_CHARS = 7;
             </h3>
             <p
               class:list={[
-                'r-16 fs-17 mt-14 h-130 bg-white py-12 pl-18 leading-24 font-normal md:r-22 md:mt-23 md:h-170 md:py-14 md:pl-36',
-                isJapanese ? 'pr-70 md:fs-24 md:pr-60' : 'pr-14 md:fs-21 md:pr-20 md:leading-30',
-                isJapanese && (item.ingredients.ja.length > 4 ? 'md:leading-29' : 'md:leading-34'),
+                'r-16 fs-17 mt-14 h-130 bg-white py-12 pl-18 leading-24 font-normal lg:r-22 lg:mt-23 lg:h-170 lg:py-14 lg:pl-36',
+                isJapanese ? 'pr-70 lg:fs-24 lg:pr-60' : 'pr-14 lg:fs-21 lg:pr-20 lg:leading-30',
+                isJapanese && (item.ingredients.ja.length > 4 ? 'lg:leading-29' : 'lg:leading-34'),
               ]}
             >
               {item.ingredients[locale].map((ingredient, index, all) => (
@@ -77,12 +77,12 @@ const MAX_TITLE_CHARS = 7;
                 </span>
               ))}
             </p>
-            <p class="bg-tuna r-16 font-heading absolute -bottom-36 left-1/2 flex h-60 w-220 -translate-x-1/2 items-center justify-center gap-14 text-white md:r-20 md:-bottom-63 md:h-75 md:w-288 md:gap-24">
-              <span class="fs-34 md:fs-44">
+            <p class="bg-tuna r-16 font-heading absolute -bottom-36 left-1/2 flex h-60 w-220 -translate-x-1/2 items-center justify-center gap-14 text-white lg:r-20 lg:-bottom-63 lg:h-75 lg:w-288 lg:gap-24">
+              <span class="fs-34 lg:fs-44">
                 {item.price}
                 {t('menu.currency')}
               </span>
-              <span class="fs-18 font-sans md:fs-24">
+              <span class="fs-18 font-sans lg:fs-24">
                 {item.pieces}
                 {t('menu.pieces')}
               </span>
@@ -112,7 +112,7 @@ const MAX_TITLE_CHARS = 7;
     white-space: nowrap;
   }
 
-  @media (width >= 48rem) {
+  @media (width >= 64rem) {
     .sushi-train-track {
       --step: 383;
       --start: 41;

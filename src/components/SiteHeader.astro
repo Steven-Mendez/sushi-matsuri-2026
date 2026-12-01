@@ -15,12 +15,12 @@ const sections: { href: string; label: UIKey }[] = [
 ---
 
 {/* The cream strip from the mockup: it takes up its height in the page and the bar stays fixed on top */}
-<header class="h-56 md:h-84">
+<header class="h-56 lg:h-84">
   <div
-    class="group bg-cream fixed inset-x-0 top-0 z-50 flex h-56 items-center gap-12 px-16 transition-[height,box-shadow,translate] duration-300 data-hidden:-translate-y-full data-scrolled:shadow-[0_calc(var(--u)*4)_calc(var(--u)*16)_rgb(0_0_0/0.14)] md:h-84 md:gap-36 md:px-68 md:data-scrolled:h-60"
+    class="group bg-cream fixed inset-x-0 top-0 z-50 flex h-56 items-center gap-12 px-16 md:gap-28 md:px-24 transition-[height,box-shadow,translate] duration-300 data-hidden:-translate-y-full data-scrolled:shadow-[0_calc(var(--u)*4)_calc(var(--u)*16)_rgb(0_0_0/0.14)] lg:h-84 lg:gap-36 lg:px-68 lg:data-scrolled:h-60"
     data-header
   >
-    {/* Desktop: sections inline */}
+    {/* Tablet and desktop: sections inline */}
     <nav class="ml-auto hidden md:block" aria-label={t('nav.sections')}>
       <ul class="font-heading text-matcha fs-18 flex items-center gap-32">
         {sections.map((section) => (
@@ -37,7 +37,7 @@ const sections: { href: string; label: UIKey }[] = [
     </nav>
 
     <nav class="ml-auto md:ml-0" aria-label={t('nav.language')}>
-      <ul class="fs-13 flex items-center gap-2 md:fs-15 md:gap-4">
+      <ul class="fs-13 flex items-center gap-2 lg:fs-15 lg:gap-4">
         {locales.map((l) => (
           <li>
             <a
@@ -47,7 +47,7 @@ const sections: { href: string; label: UIKey }[] = [
               data-locale={l}
               aria-current={l === locale ? 'true' : undefined}
               class:list={[
-                'r-999 block px-10 py-5 transition-colors md:px-14 md:py-6',
+                'r-999 block px-12 py-8 transition-colors lg:px-14 lg:py-6',
                 l === locale ? 'bg-matcha text-rice' : 'text-matcha hover:bg-matcha/10',
               ]}
             >
@@ -58,7 +58,7 @@ const sections: { href: string; label: UIKey }[] = [
       </ul>
     </nav>
 
-    {/* Mobile: sections in a dropdown menu */}
+    {/* Phones: sections in a dropdown menu */}
     <details class="md:hidden" data-mobile-menu>
       <summary
         class="text-matcha flex size-40 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"

@@ -2,17 +2,21 @@
 
 /*
  * Design unit: 1u = 1px of the mockup.
- * - Mobile: the mockup is assumed to be 390px wide.
- * - From 768px: the designer's mockup (1240px) is used and scales with the viewport width.
+ * - Phones: the mockup is assumed to be 390px wide and scales with the viewport width.
+ * - Past ~416px (large phones, landscape, portrait tablets) the same fluid layout is kept
+ *   but the unit grows much more slowly, so the page gains room instead of just zooming in.
+ * - From 1024px: the designer's mockup (1240px) is used and scales with the viewport width.
  * Every numeric Tailwind utility (w-10, mt-24, etc.) is measured in this unit.
+ * `--u-page` is the page-wide unit; sections may override `--u` with their own cap.
  */
 :root {
-  --u: calc(100vw / 390);
+  --u-page: min(calc(100vw / 390), calc(0.8px + 100vw / 1560));
+  --u: var(--u-page);
 }
 
-@media (width >= 48rem) {
+@media (width >= 64rem) {
   :root {
-    --u: calc(100vw / 1240);
+    --u-page: calc(100vw / 1240);
   }
 }
 
@@ -115,7 +119,7 @@
  * bar. `--fit-h` is the content height in mockup units: if it does not fit at full
  * width, the content shrinks until it does.
  */
-@media (width >= 48rem) {
+@media (width >= 64rem) {
   :root {
     /* Height of the top bar once the page has been scrolled (60 page units) */
     --nav-height: calc(100vw * 60 / 1240);
@@ -127,7 +131,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    min-height: 100svh;
+    /* Full screen, but on tall viewports (portrait tablets) it stops at 1.2× its content */
+    min-height: min(100svh, calc(100vw * var(--fit-h) / 1240 * 1.2 + var(--nav-height)));
     padding-top: var(--nav-height);
   }
 
