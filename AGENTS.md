@@ -27,6 +27,7 @@ Git flow and Conventional Commits are mandatory.
 
 - `main` is production: every push to `main` triggers the Vercel deploy. `develop` is the integration branch.
 - There are no `release/*` branches: to deploy, merge `develop` into `main` and push.
+- Right after each deploy, fast-forward `develop` to `main` (`git checkout develop && git merge --ff-only main`) and push it, so `develop` never trails `main` by merge commits.
 - Work happens on `feature/*` (from `develop`) and `hotfix/*` (from `main`, merged back into both).
 - Merge branches directly with `--no-ff`, no pull requests (single-person team), then delete the branch.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `chore:`, etc.
