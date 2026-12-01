@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import { contact, event } from '../data/event';
 import { defaultLocale, locales } from '../i18n/ui';
 import { getLocale, useTranslations } from '../i18n/utils';
 import shareJa from '../assets/images/share/hero-ja.jpg';
@@ -14,6 +15,8 @@ interface Props {
   noindex?: boolean;
   /** Sends the visitor to their browser's language (or the one they picked in the header). */
   detectLocale?: boolean;
+  /** Describes the festival to search engines (JSON-LD), for the pages that present it. */
+  eventData?: boolean;
 }
 
 const locale = getLocale(Astro.currentLocale);
@@ -24,6 +27,7 @@ const {
   description = t('site.description'),
   noindex = false,
   detectLocale = false,
+  eventData = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const localeUrls = Object.fromEntries(locales.map((l) => [l, getRelativeLocaleUrl(l)]));
@@ -31,6 +35,43 @@ const localeUrls = Object.fromEntries(locales.map((l) => [l, getRelativeLocaleUr
 // Image shown when the link is shared: a 1200×630 capture of the hero in the page's language,
 // regenerated with `pnpm share:image` (JPEG, the format every network reads)
 const shareImage = { ja: shareJa, es: shareEs }[locale];
+const shareImageAlt = t('hero.title');
+// Open Graph wants language_TERRITORY
+const ogLocales = { ja: 'ja_JP', es: 'es_LA' };
+
+const instagramUrl = `https://www.instagram.com/${contact.instagram.replace('@', '').toLowerCase()}/`;
+const eventJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEvent',
+  name: event.name[locale],
+  description,
+  startDate: event.startDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  inLanguage: locale,
+  url: canonical.href,
+  image: [new URL(shareImage.src, Astro.site).href],
+  isAccessibleForFree: true,
+  location: {
+    '@type': 'Place',
+    name: event.venue[locale],
+    address: { '@type': 'PostalAddress', addressCountry: event.country },
+  },
+  offers: {
+    '@type': 'Offer',
+    price: 0,
+    priceCurrency: 'NIO',
+    availability: 'https://schema.org/InStock',
+    url: `${canonical.href}#reservation`,
+  },
+  organizer: {
+    '@type': 'Organization',
+    name: 'Sushi Matsuri NIC',
+    url: new URL('/', Astro.site).href,
+    email: contact.email,
+    sameAs: [instagramUrl],
+  },
+};
 const shareImageUrl = new URL(shareImage.src, Astro.site);
 ---
 
@@ -41,7 +82,8 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffeecb" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="canonical" href={canonical} />
     {locales.map((l) => (
@@ -81,14 +123,26 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
     {description && <meta name="description" content={description} />}
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sushi Matsuri" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={locale} />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {locales
+      .filter((l) => l !== locale)
+      .map((l) => (
+        <meta property="og:locale:alternate" content={ogLocales[l]} />
+      ))}
     <meta property="og:image" content={shareImageUrl} />
     <meta property="og:image:width" content={String(shareImage.width)} />
     <meta property="og:image:height" content={String(shareImage.height)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    {eventData && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(eventJsonLd)} />
+    )}
 
     {/* Preloaded: the two fonts of the hero (title and button) */}
     <Font cssVariable="--font-harucraft" preload />
