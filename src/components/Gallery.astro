@@ -7,7 +7,7 @@ import { responsiveWidths } from '../utils/images';
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
-/** `width` es el ancho de la celda en la maqueta de escritorio (el `md:w-*` de su clase). */
+/** `width` is the cell width in the desktop mockup (the `md:w-*` of its class). */
 const cells: { photo: GalleryPhoto; width: number; wide?: boolean; class: string }[] = [
   { photo: gallery.friends, width: 256, class: 'md:left-55 md:top-10 md:h-248 md:w-256' },
   { photo: gallery.eyes, width: 266, class: 'md:left-55 md:top-279 md:h-254 md:w-266' },
@@ -27,7 +27,7 @@ const cells: { photo: GalleryPhoto; width: number; wide?: boolean; class: string
   { photo: gallery.tray, width: 113, class: 'md:left-1085 md:top-279 md:h-219 md:w-113' },
 ];
 
-/** Ancho real de cada celda: su parte de la maqueta en escritorio; una o dos columnas en móvil. */
+/** Real width of each cell: its share of the mockup on desktop; one or two columns on mobile. */
 const sizes = (cell: (typeof cells)[number]) =>
   `(min-width: 48rem) ${Math.ceil((cell.width / 1240) * 100)}vw, ${cell.wide ? 92 : 45}vw`;
 ---

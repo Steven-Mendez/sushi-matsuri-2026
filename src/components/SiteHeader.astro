@@ -14,13 +14,13 @@ const sections: { href: string; label: UIKey }[] = [
 ];
 ---
 
-{/* La franja crema de la maqueta: ocupa su alto en la página y la barra queda fija encima */}
+{/* The cream strip from the mockup: it takes up its height in the page and the bar stays fixed on top */}
 <header class="h-56 md:h-84">
   <div
     class="group bg-cream fixed inset-x-0 top-0 z-50 flex h-56 items-center gap-12 px-16 transition-[height,box-shadow,translate] duration-300 data-hidden:-translate-y-full data-scrolled:shadow-[0_calc(var(--u)*4)_calc(var(--u)*16)_rgb(0_0_0/0.14)] md:h-84 md:gap-36 md:px-68 md:data-scrolled:h-60"
     data-header
   >
-    {/* Escritorio: secciones en línea */}
+    {/* Desktop: sections inline */}
     <nav class="ml-auto hidden md:block" aria-label={t('nav.sections')}>
       <ul class="font-heading text-matcha fs-18 flex items-center gap-32">
         {sections.map((section) => (
@@ -58,7 +58,7 @@ const sections: { href: string; label: UIKey }[] = [
       </ul>
     </nav>
 
-    {/* Móvil: secciones en un menú desplegable */}
+    {/* Mobile: sections in a dropdown menu */}
     <details class="md:hidden" data-mobile-menu>
       <summary
         class="text-matcha flex size-40 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
@@ -97,8 +97,8 @@ const sections: { href: string; label: UIKey }[] = [
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (header) {
-    // La barra se esconde al bajar para dejar la página despejada, y vuelve
-    // al subir, al llegar arriba, al acercar el cursor al borde superior o al enfocarla.
+    // The bar hides on scroll down to keep the page clear, and comes back on scroll up,
+    // at the top of the page, when the cursor nears the top edge or when it gets focus.
     let lastY = window.scrollY;
     let jumping = false;
     let jumpTimer: number | undefined;
@@ -120,7 +120,7 @@ const sections: { href: string; label: UIKey }[] = [
       lastY = y;
     };
 
-    // Al saltar a una sección desde el menú, la barra se queda: la sección cae justo debajo
+    // When jumping to a section from the menu, the bar stays: the section lands right below it
     const endJump = () => {
       jumping = false;
       lastY = window.scrollY;
@@ -145,14 +145,14 @@ const sections: { href: string; label: UIKey }[] = [
     onScroll();
   }
 
-  // El menú móvil se cierra al elegir una sección
+  // The mobile menu closes when a section is chosen
   for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-mobile-menu]')) {
     menu.addEventListener('click', (event) => {
       if ((event.target as HTMLElement).closest('a')) menu.open = false;
     });
   }
 
-  // Guarda el idioma elegido para que el del navegador no lo pise en la próxima visita
+  // Stores the chosen language so the browser's does not override it on the next visit
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-locale]')) {
     link.addEventListener('click', () => {
       // The cookie lets the server send the right language straight away (vercel.json)
@@ -160,7 +160,7 @@ const sections: { href: string; label: UIKey }[] = [
       try {
         localStorage.setItem('locale', link.dataset.locale ?? '');
       } catch {
-        // Sin almacenamiento disponible, el enlace igual lleva al idioma elegido.
+        // Without storage available, the link still leads to the chosen language.
       }
     });
   }

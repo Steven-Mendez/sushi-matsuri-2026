@@ -57,7 +57,7 @@ const isJapanese = locale === 'ja';
 </section>
 
 <style>
-  /* El plato gira despacio, como una ruleta */
+  /* The plate spins slowly, like a roulette wheel */
   .plate-spin {
     animation: plate-spin 60s linear infinite;
   }
@@ -68,7 +68,7 @@ const isJapanese = locale === 'ja';
     }
   }
 
-  /* Fuera de pantalla no gira (lo marca el script de abajo) */
+  /* Off screen it does not spin (flagged by the script below) */
   .plate-spin[data-offscreen] {
     animation-play-state: paused;
   }
@@ -81,7 +81,7 @@ const isJapanese = locale === 'ja';
 </style>
 
 <script>
-  // El plato solo gira mientras se ve
+  // The plate only spins while it is visible
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {

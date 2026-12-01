@@ -9,7 +9,7 @@ const t = useTranslations(locale);
 const isJapanese = locale === 'ja';
 const separator = isJapanese ? '、' : ',';
 const end = isJapanese ? '。' : '.';
-/** Caracteres japoneses que caben en una línea del título a tamaño completo. */
+/** Japanese characters that fit on one title line at full size. */
 const MAX_TITLE_CHARS = 7;
 ---
 
@@ -27,7 +27,7 @@ const MAX_TITLE_CHARS = 7;
     {t('menu.title')}
   </h2>
 
-  {/* Tren de sushi: las tarjetas pasan solas, en bucle. Se pausa al pasar el cursor y se puede arrastrar. */}
+  {/* Sushi train: the cards roll by on their own, in a loop. It pauses on hover and can be dragged. */}
   <div
     data-reveal
     style="--reveal-i: 1"
@@ -95,7 +95,7 @@ const MAX_TITLE_CHARS = 7;
 </section>
 
 <style>
-  /* Ancho de una tarjeta + su separación, en unidades de diseño */
+  /* Width of one card + its gap, in design units */
   .sushi-train-track {
     --step: 280;
     --start: 20;
@@ -104,7 +104,7 @@ const MAX_TITLE_CHARS = 7;
     animation: sushi-train calc(var(--count) * 7s) linear infinite;
   }
 
-  /* Títulos largos: se encogen para caber en una línea sin mover el resto de la tarjeta */
+  /* Long titles: they shrink to fit on one line without moving the rest of the card */
   .menu-name-fit {
     --fs: 26;
     font-size: calc(var(--u) * var(--fs) * var(--fit));
@@ -123,13 +123,13 @@ const MAX_TITLE_CHARS = 7;
     }
   }
 
-  /* Sin JS: el tren avanza con CSS y se pausa al pasar el cursor o al enfocar */
+  /* Without JS: the train moves with CSS and pauses on hover or focus */
   .sushi-train:hover .sushi-train-track,
   .sushi-train:focus-within .sushi-train-track {
     animation-play-state: paused;
   }
 
-  /* Con JS: el script mueve el tren (avance, pausa y arrastre) */
+  /* With JS: the script moves the train (advance, pause and drag) */
   .sushi-train[data-js] {
     cursor: grab;
     touch-action: pan-y;
@@ -161,7 +161,7 @@ const MAX_TITLE_CHARS = 7;
     }
   }
 
-  /* Sin animación: las tarjetas quedan quietas y se recorren deslizando */
+  /* Without animation: the cards stay still and are browsed by swiping */
   @media (prefers-reduced-motion: reduce) {
     .sushi-train {
       overflow-x: auto;
@@ -178,9 +178,9 @@ const MAX_TITLE_CHARS = 7;
 </style>
 
 <script>
-  // Tren de sushi: avanza solo, frena al pasar el cursor y se puede arrastrar con inercia.
+  // Sushi train: moves on its own, slows to a stop on hover and can be dragged with inertia.
   const SECONDS_PER_CARD = 7;
-  const EASE = 5; // qué tan rápido frena / arranca (1/s)
+  const EASE = 5; // how fast it brakes / starts (1/s)
 
   function initTrain(train: HTMLElement) {
     const track = train.querySelector<HTMLElement>('.sushi-train-track');
@@ -190,7 +190,7 @@ const MAX_TITLE_CHARS = 7;
     train.dataset.js = '';
 
     let loop = track.scrollWidth / 2;
-    let x = 0; // desplazamiento actual, en (-loop, 0]
+    let x = 0; // current offset, in (-loop, 0]
     let velocity = 0; // px/s
     let hovering = false;
     let focused = false;
@@ -263,7 +263,7 @@ const MAX_TITLE_CHARS = 7;
       if (!dragging) return;
       dragging = false;
       delete train.dataset.dragging;
-      // Si el puntero se quedó quieto antes de soltar, no hay impulso
+      // If the pointer stood still before release, there is no momentum
       if (e.timeStamp - lastPointerTime > 80) velocity = 0;
     };
     train.addEventListener('pointerup', release);
@@ -288,7 +288,7 @@ const MAX_TITLE_CHARS = 7;
     start();
   }
 
-  // Con movimiento reducido se queda el deslizamiento nativo del CSS
+  // With reduced motion the native CSS scrolling stays
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll<HTMLElement>('.sushi-train').forEach(initTrain);
   }

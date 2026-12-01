@@ -1,4 +1,4 @@
-/** Datos de contacto que se muestran en el pie. */
+/** Contact details shown in the footer. */
 export const contact = {
   instagram: '@SUSHIMATSURINIC',
   email: 'sushimatsurinic@gmail.com',

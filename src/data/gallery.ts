@@ -13,7 +13,7 @@ export interface GalleryPhoto {
   alt: Record<Locale, string>;
 }
 
-/** Cada clave corresponde a una celda del mosaico de la galería. */
+/** Each key maps to one cell of the gallery mosaic. */
 export const gallery = {
   friends: {
     image: friendsSharingSushi,
