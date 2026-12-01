@@ -112,6 +112,14 @@ const MAX_TITLE_CHARS = 7;
     white-space: nowrap;
   }
 
+  /* Phones: the whole train (cards, images and text) is drawn a bit smaller */
+  @media (width < 64rem) {
+    .sushi-train {
+      --u: calc(var(--u-page) * 0.85);
+      --spacing: var(--u);
+    }
+  }
+
   @media (width >= 64rem) {
     .sushi-train-track {
       --step: 383;
