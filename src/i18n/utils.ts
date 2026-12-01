@@ -4,12 +4,12 @@ export function isLocale(value: string | undefined): value is Locale {
   return locales.includes(value as Locale);
 }
 
-/** Normaliza el idioma actual de Astro a uno soportado. */
+/** Normalizes Astro's current language to a supported one. */
 export function getLocale(value: string | undefined): Locale {
   return isLocale(value) ? value : defaultLocale;
 }
 
-/** Devuelve una función `t(key)` para el idioma dado, con respaldo al idioma por defecto. */
+/** Returns a `t(key)` function for the given language, falling back to the default language. */
 export function useTranslations(locale: string | undefined) {
   const lang = getLocale(locale);
   return function t(key: UIKey): string {

@@ -3,13 +3,13 @@ export const locales = ['ja', 'es'] as const;
 
 export type Locale = (typeof locales)[number];
 
-/** Nombre de cada idioma, tal como se muestra en el selector. */
+/** Name of each language, as shown in the switcher. */
 export const localeNames: Record<Locale, string> = {
   ja: '日本語',
   es: 'Español',
 };
 
-// Textos de la interfaz por idioma. `ja` define las claves disponibles.
+// UI strings per language. `ja` defines the available keys.
 export const ui = {
   ja: {
     'site.title': '寿司祭り 2026 | Sushi Matsuri',

@@ -60,7 +60,7 @@ const fields = [
         </h2>
         <p class="text-tuna fs-14 mt-10 md:fs-15 md:mt-14 md:ml-8">{t('reservation.subtitle')}</p>
 
-        {/* Palillos */}
+        {/* Chopsticks */}
         <svg
           class="text-ink mt-14 h-26 w-full md:mt-14 md:h-34"
           viewBox="0 0 300 34"
@@ -123,7 +123,7 @@ const fields = [
 </section>
 
 <script>
-  // El evento es ficticio: la reserva solo se simula, no se envía a ningún lado.
+  // The event is fictional: the reservation is only simulated, nothing is sent anywhere.
   for (const root of document.querySelectorAll<HTMLElement>('[data-reservation]')) {
     const form = root.querySelector<HTMLFormElement>('[data-reservation-form]');
     const success = root.querySelector<HTMLElement>('[data-reservation-success]');

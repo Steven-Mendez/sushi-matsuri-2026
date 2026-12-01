@@ -24,11 +24,11 @@ const isJapanese = locale === 'ja';
     fetchpriority="high"
     class="absolute inset-0 h-full w-full object-cover"
   />
-  {/* Tinte rojo de la maqueta: la foto se multiplica por rojo y las sombras suben a rojo oscuro */}
+  {/* Red tint from the mockup: the photo is multiplied by red and the shadows lift to dark red */}
   <div class="absolute inset-0 bg-[#ff6444]/80 mix-blend-multiply"></div>
   <div class="absolute inset-0 bg-[#5f0508] mix-blend-lighten"></div>
 
-  {/* Silueta del logo: blanco alrededor, la foto se ve a través del rostro */}
+  {/* Logo silhouette: white around it, the photo shows through the face */}
   <img
     src={cutout.src}
     alt=""
@@ -58,8 +58,8 @@ const isJapanese = locale === 'ja';
 
 <style>
   /*
-   * En escritorio el hero nunca pasa del alto de la ventana: usa su propia unidad,
-   * limitada por el alto que queda debajo de la barra superior (84u de la página).
+   * On desktop the hero never exceeds the viewport height: it uses its own unit,
+   * capped by the height left below the top bar (84 page units).
    */
   @media (width >= 48rem) {
     .hero {

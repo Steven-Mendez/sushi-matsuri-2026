@@ -10,9 +10,9 @@ import uramaki from '../assets/images/menu/uramaki.webp';
 export interface MenuItem {
   id: string;
   image: ImageMetadata;
-  /** Ancho de la imagen sobre la tarjeta, en px de la maqueta de escritorio. */
+  /** Width of the image over the card, in px of the desktop mockup. */
   imageWidth: number;
-  /** Precio en yenes. */
+  /** Price in yen. */
   price: number;
   pieces: number;
   name: Record<Locale, string>;

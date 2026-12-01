@@ -9,9 +9,9 @@ import heroPhoto from '../assets/images/hero/sushi-rolls.jpg';
 interface Props {
   title?: string;
   description?: string;
-  /** Excluye la página de los buscadores (p. ej. la 404). */
+  /** Excludes the page from search engines (e.g. the 404). */
   noindex?: boolean;
-  /** Lleva al visitante al idioma de su navegador (o al que eligió en el pie). */
+  /** Sends the visitor to their browser's language (or the one they picked in the header). */
   detectLocale?: boolean;
 }
 
@@ -27,7 +27,7 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const localeUrls = Object.fromEntries(locales.map((l) => [l, getRelativeLocaleUrl(l)]));
 
-// Imagen al compartir el enlace: la foto del hero en 1200×630 (JPEG, el formato que todas las redes leen)
+// Image shown when the link is shared: the hero photo at 1200×630 (JPEG, the format every network reads)
 const shareImage = await getImage({
   src: heroPhoto,
   width: 1200,
@@ -62,7 +62,7 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
 
     {detectLocale && <script is:inline define:vars={{ localeUrls, defaultLocale }}>
       {
-        /* Antes de pintar: el idioma elegido en el pie manda; si no hay, el del navegador. */
+        /* Before paint: the language picked in the header wins; otherwise the browser's. */
       }
       (() => {
         const current = document.documentElement.lang;
