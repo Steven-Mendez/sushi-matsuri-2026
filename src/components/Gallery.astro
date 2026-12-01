@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { gallery, type GalleryPhoto } from '../data/gallery';
+import { getLocale, useTranslations } from '../i18n/utils';
+import { responsiveWidths } from '../utils/images';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+/** `width` es el ancho de la celda en la maqueta de escritorio (el `md:w-*` de su clase). */
+const cells: { photo: GalleryPhoto; width: number; wide?: boolean; class: string }[] = [
+  { photo: gallery.friends, width: 256, class: 'md:left-55 md:top-10 md:h-248 md:w-256' },
+  { photo: gallery.eyes, width: 266, class: 'md:left-55 md:top-279 md:h-254 md:w-266' },
+  {
+    photo: gallery.bite,
+    width: 449,
+    wide: true,
+    class: 'col-span-2 row-span-2 md:left-350 md:top-0 md:h-533 md:w-449',
+  },
+  {
+    photo: gallery.couple,
+    width: 376,
+    wide: true,
+    class: 'col-span-2 md:left-822 md:top-0 md:h-226 md:w-376',
+  },
+  { photo: gallery.table, width: 225, class: 'md:left-825 md:top-274 md:h-226 md:w-225' },
+  { photo: gallery.tray, width: 113, class: 'md:left-1085 md:top-279 md:h-219 md:w-113' },
+];
+
+/** Ancho real de cada celda: su parte de la maqueta en escritorio; una o dos columnas en móvil. */
+const sizes = (cell: (typeof cells)[number]) =>
+  `(min-width: 48rem) ${Math.ceil((cell.width / 1240) * 100)}vw, ${cell.wide ? 92 : 45}vw`;
+---
+
+<section
+  id="gallery"
+  class="fit bg-yolk px-16 pt-40 pb-48 md:p-0"
+  style="--fit-h: 810"
+  aria-labelledby="gallery-title"
+>
+  <div class="fit-inner">
+    <h2
+      id="gallery-title"
+      data-reveal
+      class="text-matcha font-heading fs-34 text-center leading-tight md:fs-84 md:pt-36 md:leading-none"
+    >
+      {t('gallery.title')}
+    </h2>
+    <p
+      data-reveal
+      style="--reveal-i: 1"
+      class="bg-cream text-ink r-999 fs-18 mx-auto mt-12 flex h-36 w-260 items-center justify-center md:fs-34 md:mt-10 md:h-51 md:w-501"
+    >
+      {t('gallery.subtitle')}
+    </p>
+
+    <ul class="relative mt-24 grid auto-rows-[calc(var(--u)*160)] grid-cols-2 gap-12 md:mt-18 md:block md:h-533">
+      {cells.map((cell, index) => (
+        <li
+          data-reveal
+          style={`--reveal-i: ${index}`}
+          class:list={['r-16 overflow-hidden md:r-24 md:absolute', cell.class]}
+        >
+          <Image
+            src={cell.photo.image}
+            alt={cell.photo.alt[locale]}
+            widths={responsiveWidths(cell.photo.image, [320, 480, 800])}
+            quality={75}
+            sizes={sizes(cell)}
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
