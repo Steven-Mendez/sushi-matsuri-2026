@@ -1,0 +1,165 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { localeNames, locales, type UIKey } from '../i18n/ui';
+import { getLocale, useTranslations } from '../i18n/utils';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const sections: { href: string; label: UIKey }[] = [
+  { href: '#story', label: 'nav.story' },
+  { href: '#menu', label: 'nav.menu' },
+  { href: '#gallery', label: 'nav.gallery' },
+  { href: '#reservation', label: 'nav.reservation' },
+];
+---
+
+{/* La franja crema de la maqueta: ocupa su alto en la página y la barra queda fija encima */}
+<header class="h-56 md:h-84">
+  <div
+    class="group bg-cream fixed inset-x-0 top-0 z-50 flex h-56 items-center gap-12 px-16 transition-[height,box-shadow,translate] duration-300 data-hidden:-translate-y-full data-scrolled:shadow-[0_calc(var(--u)*4)_calc(var(--u)*16)_rgb(0_0_0/0.14)] md:h-84 md:gap-36 md:px-68 md:data-scrolled:h-60"
+    data-header
+  >
+    {/* Escritorio: secciones en línea */}
+    <nav class="ml-auto hidden md:block" aria-label={t('nav.sections')}>
+      <ul class="font-heading text-matcha fs-18 flex items-center gap-32">
+        {sections.map((section) => (
+          <li>
+            <a
+              href={section.href}
+              class="decoration-tuna underline-offset-[0.35em] transition-colors hover:underline hover:decoration-[calc(var(--u)*3)]"
+            >
+              {t(section.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="ml-auto md:ml-0" aria-label={t('nav.language')}>
+      <ul class="fs-13 flex items-center gap-2 md:fs-15 md:gap-4">
+        {locales.map((l) => (
+          <li>
+            <a
+              href={getRelativeLocaleUrl(l)}
+              lang={l}
+              hreflang={l}
+              data-locale={l}
+              aria-current={l === locale ? 'true' : undefined}
+              class:list={[
+                'r-999 block px-10 py-5 transition-colors md:px-14 md:py-6',
+                l === locale ? 'bg-matcha text-rice' : 'text-matcha hover:bg-matcha/10',
+              ]}
+            >
+              {localeNames[l]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {/* Móvil: secciones en un menú desplegable */}
+    <details class="md:hidden" data-mobile-menu>
+      <summary
+        class="text-matcha flex size-40 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
+        aria-label={t('nav.open')}
+      >
+        <svg
+          class="size-24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </summary>
+      <nav
+        class="bg-cream absolute inset-x-0 top-full shadow-[0_calc(var(--u)*10)_calc(var(--u)*16)_rgb(0_0_0/0.16)]"
+        aria-label={t('nav.sections')}
+      >
+        <ul class="font-heading text-matcha fs-20 flex flex-col px-24 pt-4 pb-16">
+          {sections.map((section) => (
+            <li>
+              <a href={section.href} class="border-matcha/15 block border-t py-14">
+                {t(section.label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (header) {
+    // La barra se esconde al bajar para dejar la página despejada, y vuelve
+    // al subir, al llegar arriba, al acercar el cursor al borde superior o al enfocarla.
+    let lastY = window.scrollY;
+    let jumping = false;
+    let jumpTimer: number | undefined;
+
+    const setHidden = (hidden: boolean) => {
+      const menuOpen = header.querySelector<HTMLDetailsElement>('details[open]');
+      header.toggleAttribute(
+        'data-hidden',
+        hidden && !menuOpen && !header.matches(':focus-within'),
+      );
+    };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      header.toggleAttribute('data-scrolled', y > 24);
+      if (y < 80) setHidden(false);
+      else if (jumping) setHidden(false);
+      else if (Math.abs(y - lastY) > 6) setHidden(y > lastY);
+      lastY = y;
+    };
+
+    // Al saltar a una sección desde el menú, la barra se queda: la sección cae justo debajo
+    const endJump = () => {
+      jumping = false;
+      lastY = window.scrollY;
+    };
+    header.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link) return;
+      jumping = true;
+      window.clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(endJump, 1500);
+    });
+    window.addEventListener('scrollend', () => {
+      window.clearTimeout(jumpTimer);
+      endJump();
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'mouse' && event.clientY < 48) setHidden(false);
+    });
+    header.addEventListener('focusin', () => setHidden(false));
+    onScroll();
+  }
+
+  // El menú móvil se cierra al elegir una sección
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-mobile-menu]')) {
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) menu.open = false;
+    });
+  }
+
+  // Guarda el idioma elegido para que el del navegador no lo pise en la próxima visita
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-locale]')) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('locale', link.dataset.locale ?? '');
+      } catch {
+        // Sin almacenamiento disponible, el enlace igual lleva al idioma elegido.
+      }
+    });
+  }
+</script>
