@@ -20,3 +20,13 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Git workflow
+
+Git flow and Conventional Commits are mandatory.
+
+- `main` is production: every push to `main` triggers the Vercel deploy. `develop` is the integration branch.
+- There are no `release/*` branches: to deploy, merge `develop` into `main` and push.
+- Work happens on `feature/*` (from `develop`) and `hotfix/*` (from `main`, merged back into both).
+- Merge branches directly with `--no-ff`, no pull requests (single-person team), then delete the branch.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `chore:`, etc.
