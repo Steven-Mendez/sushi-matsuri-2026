@@ -5,7 +5,7 @@ import coupleDining from '../assets/images/gallery/couple-dining.jpg';
 import friendsSharingSushi from '../assets/images/gallery/friends-sharing-sushi.jpg';
 import sushiBite from '../assets/images/gallery/sushi-bite.jpg';
 import sushiOverEyes from '../assets/images/gallery/sushi-over-eyes.jpg';
-import sushiTray from '../assets/images/gallery/sushi-tray.jpg';
+import sushiAssortment from '../assets/images/gallery/sushi-assortment.jpg';
 import tableFromAbove from '../assets/images/gallery/table-from-above.jpg';
 
 export interface GalleryPhoto {
@@ -39,7 +39,7 @@ export const gallery = {
     alt: { ja: 'うえから見たすしのテーブル', es: 'Mesa con sushi vista desde arriba' },
   },
   tray: {
-    image: sushiTray,
-    alt: { ja: 'いろいろなすしのもりあわせ', es: 'Bandeja con sushi variado' },
+    image: sushiAssortment,
+    alt: { ja: 'いろいろなすしのもりあわせ', es: 'Piezas de sushi variado de cerca' },
   },
 } satisfies Record<string, GalleryPhoto>;
