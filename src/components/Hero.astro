@@ -8,10 +8,11 @@ import { responsiveWidths } from '../utils/images';
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const isJapanese = locale === 'ja';
+const title = t('hero.title');
 ---
 
 <section
-  class="hero relative isolate h-420 overflow-hidden bg-[#5f0508] md:h-690"
+  class="hero relative isolate h-340 overflow-hidden bg-[#5f0508] sm:h-420 lg:h-690"
   aria-labelledby="hero-title"
 >
   <Image
@@ -28,13 +29,16 @@ const isJapanese = locale === 'ja';
   <div class="absolute inset-0 bg-[#ff6444]/80 mix-blend-multiply"></div>
   <div class="absolute inset-0 bg-[#5f0508] mix-blend-lighten"></div>
 
-  {/* Logo silhouette: white around it, the photo shows through the face */}
+  {/*
+    Logo silhouette: white around it, the photo shows through the face.
+    On phones it is shown whole, so the title stacks in the column left of it.
+  */}
   <img
     src={cutout.src}
     alt=""
     width="1240"
     height="695"
-    class="pointer-events-none absolute top-0 -right-170 h-full w-auto max-w-none md:right-0"
+    class="pointer-events-none absolute top-0 right-0 h-full w-auto max-w-none sm:-right-40 lg:right-0"
   />
 
   <h1
@@ -42,15 +46,23 @@ const isJapanese = locale === 'ja';
     class:list={[
       'hero-enter font-display text-rice absolute leading-none',
       isJapanese
-        ? 'fs-70 top-150 left-18 tracking-[-0.12em] md:fs-196 md:top-222 md:left-60'
-        : 'fs-52 top-130 left-20 w-220 md:fs-124 md:top-190 md:left-64 md:w-600',
+        ? 'fs-74 top-40 left-14 tracking-[-0.12em] sm:fs-70 sm:top-150 sm:left-18 lg:fs-196 lg:top-222 lg:left-60'
+        : 'fs-33 top-52 left-14 w-150 sm:fs-52 sm:top-130 sm:left-20 sm:w-220 lg:fs-124 lg:top-190 lg:left-64 lg:w-600',
     ]}
   >
-    {t('hero.title')}
+    {isJapanese ? (
+      <>
+        {title.slice(0, 2)}
+        <br class="sm:hidden" />
+        {title.slice(2)}
+      </>
+    ) : (
+      title
+    )}
   </h1>
   <a
     href="#story"
-    class="hero-enter hero-enter-late bg-cream text-matcha font-heading r-12 fs-18 absolute top-260 left-44 flex h-48 w-220 items-center justify-center transition-transform hover:scale-[1.03] active:scale-[0.97] md:r-18 md:fs-30 md:top-473 md:left-199 md:h-79 md:w-432"
+    class="hero-enter hero-enter-late bg-cream text-matcha font-heading r-12 fs-16 absolute top-274 left-14 flex h-46 w-160 items-center sm:fs-18 sm:top-260 sm:left-44 sm:h-48 sm:w-220 justify-center transition-transform hover:scale-[1.03] active:scale-[0.97] lg:r-18 lg:fs-30 lg:top-473 lg:left-199 lg:h-79 lg:w-432"
   >
     {t('hero.cta')}
   </a>
@@ -58,14 +70,24 @@ const isJapanese = locale === 'ja';
 
 <style>
   /*
-   * On desktop the hero never exceeds the viewport height: it uses its own unit,
-   * capped by the height left below the top bar (84 page units).
+   * The hero never exceeds the viewport height: it uses its own unit, capped by the
+   * height left below the top bar (56 page units on mobile, 84 on desktop).
    */
-  @media (width >= 48rem) {
+  .hero {
+    --hero-h: 340;
+    --u: min(var(--u-page), calc((100svh - var(--u-page) * 56) / var(--hero-h)));
+    --spacing: var(--u);
+  }
+
+  @media (width >= 40rem) {
     .hero {
-      --header-height: calc(100vw * 84 / 1240);
-      --u: min(calc(100vw / 1240), calc((100svh - var(--header-height)) / 690));
-      --spacing: var(--u);
+      --hero-h: 420;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .hero {
+      --u: min(var(--u-page), calc((100svh - var(--u-page) * 84) / 690));
     }
   }
 

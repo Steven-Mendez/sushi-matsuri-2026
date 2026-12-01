@@ -14,37 +14,79 @@ const t = useTranslations(Astro.currentLocale);
   aria-roledescription="carousel"
   aria-label={t('reservation.posters')}
 >
-  <ul class="relative aspect-[1400/1980] w-full">
-    {posters.map((poster, index) => (
-      <li
-        class="absolute inset-0 opacity-0 transition-opacity duration-[1800ms] ease-in-out data-active:opacity-100"
-        data-poster
-        data-active={index === 0 ? '' : undefined}
-        aria-hidden={index === 0 ? undefined : 'true'}
-        hidden={index !== 0}
-      >
-        <Image
-          src={poster}
-          alt={`${t('reservation.poster')} ${index + 1}`}
-          widths={responsiveWidths(poster, [600, 900, 1200, 1600])}
-          quality={80}
-          sizes="(min-width: 48rem) 44vw, 77vw"
-          loading="lazy"
-          class="h-full w-full object-contain"
-        />
-      </li>
-    ))}
-  </ul>
+  <div class="relative">
+    <ul class="relative aspect-[1400/1980] w-full">
+      {posters.map((poster, index) => (
+        <li
+          class="absolute inset-0 opacity-0 transition-opacity duration-[1800ms] ease-in-out data-active:opacity-100"
+          data-poster
+          data-active={index === 0 ? '' : undefined}
+          aria-hidden={index === 0 ? undefined : 'true'}
+          hidden={index !== 0}
+        >
+          <Image
+            src={poster}
+            alt={`${t('reservation.poster')} ${index + 1}`}
+            widths={responsiveWidths(poster, [600, 900, 1200, 1600])}
+            quality={80}
+            sizes="(min-width: 64rem) 44vw, 45vw"
+            loading="lazy"
+            class="h-full w-full object-contain"
+          />
+        </li>
+      ))}
+    </ul>
 
-  <div class="mt-14 flex justify-center gap-10 md:mt-8 md:gap-12">
+    {/* Below desktop the poster is small: tapping it opens it full screen */}
+    <button
+      type="button"
+      class="absolute inset-0 cursor-zoom-in lg:hidden"
+      data-poster-open
+      aria-label={t('reservation.zoom')}
+    >
+      <svg
+        class="bg-matcha text-rice absolute right-4 bottom-4 size-26 rounded-full p-6"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="m20 20-4.6-4.6M10.5 8v5M8 10.5h5"></path>
+      </svg>
+    </button>
+  </div>
+
+  <dialog
+    class="bg-ink/85 fixed inset-0 m-0 h-full max-h-none w-full max-w-none p-0 backdrop:bg-transparent"
+    data-poster-zoom
+    aria-label={t('reservation.posters')}
+  >
+    <form method="dialog" class="h-full w-full">
+      <button
+        type="submit"
+        class="flex h-full w-full cursor-zoom-out items-center justify-center"
+        aria-label={t('reservation.close')}
+      >
+        <img data-poster-zoom-image alt="" class="max-h-[92svh] max-w-[94vw] object-contain" />
+      </button>
+    </form>
+  </dialog>
+
+  <div class="flex justify-center lg:mt-2">
     {posters.map((_, index) => (
       <button
         type="button"
-        class="bg-matcha/25 aria-[current=true]:bg-matcha size-12 rounded-full transition-colors md:size-14"
+        class="group/dot p-6"
         data-poster-dot
         aria-current={index === 0 ? 'true' : 'false'}
         aria-label={`${t('reservation.poster')} ${index + 1}`}
-      />
+      >
+        {/* The padding around the dot is its touch target */}
+        <span class="bg-matcha/25 group-aria-[current=true]/dot:bg-matcha block size-12 rounded-full transition-colors lg:size-14" />
+      </button>
     ))}
   </div>
 </div>
@@ -105,6 +147,21 @@ const t = useTranslations(Astro.currentLocale);
         start();
       }),
     );
+    // Full-screen view of the current poster (the trigger only exists below desktop)
+    const zoom = root.querySelector<HTMLDialogElement>('[data-poster-zoom]');
+    const zoomImage = zoom?.querySelector<HTMLImageElement>('[data-poster-zoom-image]');
+    root.querySelector('[data-poster-open]')?.addEventListener('click', () => {
+      const image = slides[current].querySelector('img');
+      if (!zoom || !zoomImage || !image) return;
+      zoomImage.sizes = '94vw';
+      zoomImage.srcset = image.srcset;
+      zoomImage.src = image.src;
+      zoomImage.alt = image.alt;
+      zoom.showModal();
+      setPaused(true);
+    });
+    zoom?.addEventListener('close', () => setPaused(false));
+
     root.addEventListener('pointerenter', () => setPaused(true));
     root.addEventListener('pointerleave', () => setPaused(false));
     root.addEventListener('focusin', () => setPaused(true));

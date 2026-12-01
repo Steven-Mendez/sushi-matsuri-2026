@@ -6,35 +6,54 @@ import { responsiveWidths } from '../utils/images';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+const isJapanese = locale === 'ja';
 
-/** `width` is the cell width in the desktop mockup (the `md:w-*` of its class). */
-const cells: { photo: GalleryPhoto; width: number; wide?: boolean; class: string }[] = [
-  { photo: gallery.friends, width: 256, class: 'md:left-55 md:top-10 md:h-248 md:w-256' },
-  { photo: gallery.eyes, width: 266, class: 'md:left-55 md:top-279 md:h-254 md:w-266' },
+/** `width` is the cell width in the desktop mockup (the `lg:w-*` of its class). */
+const cells: {
+  photo: GalleryPhoto;
+  width: number;
+  /** Spans two columns of the mobile grid. */
+  wide?: boolean;
+  /** Spans two columns only in the four-column tablet grid. */
+  wideTablet?: boolean;
+  class: string;
+}[] = [
+  { photo: gallery.friends, width: 256, class: 'lg:left-55 lg:top-10 lg:h-248 lg:w-256' },
+  { photo: gallery.eyes, width: 266, class: 'lg:left-55 lg:top-279 lg:h-254 lg:w-266' },
   {
     photo: gallery.bite,
     width: 449,
     wide: true,
-    class: 'col-span-2 row-span-2 md:left-350 md:top-0 md:h-533 md:w-449',
+    class: 'col-span-2 row-span-2 lg:left-350 lg:top-0 lg:h-533 lg:w-449',
   },
   {
     photo: gallery.couple,
     width: 376,
     wide: true,
-    class: 'col-span-2 md:left-822 md:top-0 md:h-226 md:w-376',
+    class: 'col-span-2 lg:left-822 lg:top-0 lg:h-226 lg:w-376',
   },
-  { photo: gallery.table, width: 225, class: 'md:left-825 md:top-274 md:h-226 md:w-225' },
-  { photo: gallery.tray, width: 113, class: 'md:left-1085 md:top-279 md:h-219 md:w-113' },
+  {
+    photo: gallery.table,
+    width: 225,
+    wideTablet: true,
+    class: 'sm:col-span-2 lg:left-825 lg:top-274 lg:h-226 lg:w-225',
+  },
+  {
+    photo: gallery.tray,
+    width: 113,
+    wideTablet: true,
+    class: 'sm:col-span-2 lg:left-1085 lg:top-279 lg:h-219 lg:w-113',
+  },
 ];
 
-/** Real width of each cell: its share of the mockup on desktop; one or two columns on mobile. */
+/** Real width of each cell: its share of the mockup on desktop; one or two columns below it. */
 const sizes = (cell: (typeof cells)[number]) =>
-  `(min-width: 48rem) ${Math.ceil((cell.width / 1240) * 100)}vw, ${cell.wide ? 92 : 45}vw`;
+  `(min-width: 64rem) ${Math.ceil((cell.width / 1240) * 100)}vw, (min-width: 40rem) ${cell.wide || cell.wideTablet ? 48 : 24}vw, ${cell.wide ? 92 : 45}vw`;
 ---
 
 <section
   id="gallery"
-  class="fit bg-yolk px-16 pt-40 pb-48 md:p-0"
+  class="fit bg-yolk px-16 pt-40 pb-48 lg:p-0"
   style="--fit-h: 810"
   aria-labelledby="gallery-title"
 >
@@ -42,24 +61,27 @@ const sizes = (cell: (typeof cells)[number]) =>
     <h2
       id="gallery-title"
       data-reveal
-      class="text-matcha font-heading fs-34 text-center leading-tight md:fs-84 md:pt-36 md:leading-none"
+      class:list={[
+        'text-matcha font-heading text-center leading-tight sm:fs-40 lg:fs-84 lg:pt-36 lg:leading-none',
+        isJapanese ? 'fs-30' : 'fs-34',
+      ]}
     >
       {t('gallery.title')}
     </h2>
     <p
       data-reveal
       style="--reveal-i: 1"
-      class="bg-cream text-ink r-999 fs-18 mx-auto mt-12 flex h-36 w-260 items-center justify-center md:fs-34 md:mt-10 md:h-51 md:w-501"
+      class="bg-cream text-ink r-999 fs-18 mx-auto mt-12 flex h-36 w-260 items-center justify-center lg:fs-34 lg:mt-10 lg:h-51 lg:w-501"
     >
       {t('gallery.subtitle')}
     </p>
 
-    <ul class="relative mt-24 grid auto-rows-[calc(var(--u)*160)] grid-cols-2 gap-12 md:mt-18 md:block md:h-533">
+    <ul class="relative mt-24 grid auto-rows-[calc(var(--u)*160)] grid-cols-2 gap-12 sm:auto-rows-[calc(var(--u)*150)] sm:grid-cols-4 sm:gap-14 lg:mt-18 lg:block lg:h-533">
       {cells.map((cell, index) => (
         <li
           data-reveal
           style={`--reveal-i: ${index}`}
-          class:list={['r-16 overflow-hidden md:r-24 md:absolute', cell.class]}
+          class:list={['r-16 overflow-hidden lg:r-24 lg:absolute', cell.class]}
         >
           <Image
             src={cell.photo.image}
