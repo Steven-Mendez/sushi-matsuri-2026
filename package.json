@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "pnpm fonts:subset && astro build",
     "fonts:subset": "node scripts/subset-fonts.mjs",
+    "share:image": "node scripts/share-image.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
