@@ -11,32 +11,32 @@ const isJapanese = locale === 'ja';
 
 <section
   id="story"
-  class="fit bg-rice relative overflow-hidden px-16 pt-40 pb-56 md:p-0"
+  class="fit bg-rice relative overflow-hidden px-16 pt-40 lg:p-0"
   style="--fit-h: 735"
   aria-labelledby="story-title"
 >
   <div class="fit-inner">
     <div
       data-reveal
-      class="bg-salmon r-18 relative z-10 px-24 pt-28 pb-56 shadow-[calc(var(--u)*-6)_calc(var(--u)*14)_calc(var(--u)*30)_rgb(29_29_27/0.5)] md:shadow-[calc(var(--u)*-20)_calc(var(--u)*22)_calc(var(--u)*70)_rgb(29_29_27/0.72)] md:r-24 md:absolute md:top-90 md:left-68 md:h-556 md:w-924 md:px-50 md:pt-52 md:pb-0"
+      class="bg-salmon r-18 relative z-10 px-24 pt-28 pb-56 shadow-[calc(var(--u)*-6)_calc(var(--u)*14)_calc(var(--u)*30)_rgb(29_29_27/0.5)] lg:shadow-[calc(var(--u)*-20)_calc(var(--u)*22)_calc(var(--u)*70)_rgb(29_29_27/0.72)] lg:r-24 lg:absolute lg:top-90 lg:left-68 lg:h-556 lg:w-924 lg:px-50 lg:pt-52 lg:pb-0"
     >
       <h2
         id="story-title"
-        class="text-rice font-heading fs-32 leading-tight md:fs-77 md:leading-none"
+        class="text-rice font-heading fs-32 leading-tight lg:fs-77 lg:leading-none"
       >
         {t('story.title')}
       </h2>
       <p
         class:list={[
-          'text-rice fs-17 mt-16 leading-30 md:mt-30 md:w-705',
-          isJapanese ? 'md:fs-37 md:leading-55' : 'md:fs-30 md:leading-48',
+          'text-rice fs-17 mt-16 leading-30 lg:mt-30 lg:w-705',
+          isJapanese ? 'lg:fs-37 lg:leading-55' : 'lg:fs-30 lg:leading-48',
         ]}
       >
         {t('story.body')}
       </p>
       <a
         href="#menu"
-        class="bg-matcha text-rice font-heading r-12 fs-18 absolute -bottom-24 left-1/2 flex h-48 w-240 -translate-x-1/2 items-center justify-center transition-transform hover:scale-[1.03] active:scale-[0.97] md:r-18 md:fs-34 md:-bottom-42 md:left-282 md:h-83 md:w-501 md:translate-x-0"
+        class="bg-matcha text-rice font-heading r-12 fs-18 absolute -bottom-24 left-1/2 flex h-48 w-240 -translate-x-1/2 items-center justify-center transition-transform hover:scale-[1.03] active:scale-[0.97] lg:r-18 lg:fs-34 lg:-bottom-42 lg:left-282 lg:h-83 lg:w-501 lg:translate-x-0"
       >
         {t('story.cta')}
       </a>
@@ -47,17 +47,17 @@ const isJapanese = locale === 'ja';
       alt=""
       widths={responsiveWidths(plate, [480, 800, 1200])}
       quality={78}
-      sizes="(min-width: 48rem) 57vw, 67vw"
+      sizes="(min-width: 64rem) 57vw, (min-width: 40rem) 80vw, 118vw"
       data-reveal
       data-plate
       style="--reveal-i: 2"
-      class="relative mx-auto mt-56 w-260 plate-spin md:absolute md:top-10 md:left-855 md:z-20 md:mt-0 md:w-707 md:max-w-none"
+      class="relative -mt-16 -mb-185 ml-[calc(50%-var(--u)*230)] w-460 max-w-none plate-spin lg:absolute lg:top-10 lg:left-855 lg:z-20 lg:m-0 lg:w-707"
     />
   </div>
 </section>
 
 <style>
-  /* El plato gira despacio, como una ruleta */
+  /* The plate spins slowly, like a roulette wheel */
   .plate-spin {
     animation: plate-spin 60s linear infinite;
   }
@@ -68,7 +68,7 @@ const isJapanese = locale === 'ja';
     }
   }
 
-  /* Fuera de pantalla no gira (lo marca el script de abajo) */
+  /* Off screen it does not spin (flagged by the script below) */
   .plate-spin[data-offscreen] {
     animation-play-state: paused;
   }
@@ -81,7 +81,7 @@ const isJapanese = locale === 'ja';
 </style>
 
 <script>
-  // El plato solo gira mientras se ve
+  // The plate only spins while it is visible
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {

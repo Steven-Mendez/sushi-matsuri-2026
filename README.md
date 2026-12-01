@@ -40,6 +40,6 @@ Japanese is the primary language (`/`) and Spanish the secondary one (`/es/`). T
 ## Workflow
 
 - **Git flow**: work happens on `feature/*` branches from `develop`, merged with `--no-ff` and without pull requests.
-- **Deploy**: every push to `main` deploys to Vercel. To deploy, merge `develop` into `main`.
+- **Deploy**: every push to `main` deploys to Vercel. To deploy, merge `develop` into `main`, then fast-forward `develop` to `main` (`git merge --ff-only main`).
 - **Conventional Commits**: mandatory; a hook (`commit-msg`) rejects messages that don't comply.
 - **Pre-commit**: runs `pnpm format:check` and `pnpm check`.

@@ -1,8 +1,8 @@
 import type { ImageMetadata } from 'astro';
 
 /**
- * Anchos para `srcset` sin pasar nunca del tamaño real de la imagen:
- * se descartan los candidatos más grandes que el original y se agrega el original.
+ * Widths for `srcset` that never exceed the real size of the image:
+ * candidates larger than the original are dropped and the original is added.
  */
 export function responsiveWidths(image: ImageMetadata, candidates: number[]): number[] {
   return [...candidates.filter((width) => width < image.width), image.width];

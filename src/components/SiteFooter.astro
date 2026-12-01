@@ -6,26 +6,26 @@ import { useTranslations } from '../i18n/utils';
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<footer class="bg-tuna text-ink relative flex flex-col gap-28 px-24 pt-36 pb-28 md:h-252 md:block md:p-0">
-  <div class="md:absolute md:top-34 md:left-120">
-    <h2 class="font-display fs-32 leading-none md:fs-42">{t('footer.contact')}</h2>
-    <p class="fs-15 mt-20 font-normal md:fs-17 md:mt-36 md:ml-6">{contact.instagram}</p>
-    <p class="fs-15 mt-12 font-normal md:fs-17 md:mt-26 md:ml-6">
+<footer class="bg-tuna text-ink relative flex flex-col gap-28 px-24 pt-36 pb-28 lg:h-252 lg:block lg:p-0">
+  <div class="lg:absolute lg:top-34 lg:left-120">
+    <h2 class="font-display fs-32 leading-none lg:fs-42">{t('footer.contact')}</h2>
+    <p class="fs-15 mt-20 font-normal lg:fs-17 lg:mt-36 lg:ml-6">{contact.instagram}</p>
+    <p class="fs-15 mt-12 font-normal lg:fs-17 lg:mt-26 lg:ml-6">
       <a href={`mailto:${contact.email}`} class="hover:underline">
         {contact.email}
       </a>
     </p>
   </div>
 
-  <div class="flex items-end justify-between md:block">
+  <div class="flex items-end justify-between lg:block">
     <img
       src={logo.src}
       alt="寿司祭り"
       width={logo.width}
       height={logo.height}
-      class="h-90 w-auto md:absolute md:top-40 md:left-995 md:h-143"
+      class="h-90 w-auto lg:absolute lg:top-40 lg:left-995 lg:h-143"
     />
-    <p class="fs-13 font-normal md:fs-17 md:absolute md:top-205 md:right-64">
+    <p class="fs-13 font-normal lg:fs-17 lg:absolute lg:top-205 lg:right-64">
       {t('footer.copyright')}
     </p>
   </div>
